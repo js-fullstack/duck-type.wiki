@@ -10,13 +10,22 @@ _In duck typing, a programmer is only concerned with ensuring that objects behav
 
 In Java world, duck typing was supported by interface, in JavaScript, duck typing was more nature. We needn't predefine **Class or Date Structure** before we use it. 'Object' is enough. Relative to Java, JavaScript is more easy to use. That is also why I like JavaScript.
 
-But when program was grown up bigger and bigger, or I have to teamwork with other peoples sometimes, I began to miss **Type/Class**. I don't know what parameter should pass to the function unless I reading full of code. I mean,
+But when program was grown up bigger and bigger, or I have to teamwork with other peoples sometimes, I began to miss **Type/Class**. 
+
+For example, I don't know what parameter should pass to the function unless I have read full of the code. I mean,
 
 ```JavaScript
-  function foo(x,y) {
-    /*
-200+ code write here
- 
+  function foo(config, in) {
+    ...
+    //How could y know what are "config" and "in"? especially more than 300 lines code write here?
+    
   }
-```   
+```
+This could not be a problem in Java
+```Java
+  void funciton(Config config, InputStream in) {
+    ...
+    //We can know what is config, and what is in clearly, there were Class before parameter.  
+  }
+  
 
