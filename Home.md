@@ -84,9 +84,9 @@ There are some questions about this library often be asked:
 
     Yes, 'duck-type' can do part of work of validation. But there are two reason to use duck-type rather than just writing validation code:
 
-    1 Type define can be more semantic.
+    ** Type define can be more semantic.
 
-    2 Type define can be reuse, even when define new type.
+    ** Type define can be reuse, even when define new type.
 
 * But "duck-type" still could not avoid "Type Error" like language Java/C/C++.
 
