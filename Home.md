@@ -27,7 +27,8 @@ This could not be a problem in Java
   void function foo(Config config, InputStream in) {
     ...
     //We can know what is "config", and what is "in" clearly, 
-    //even before reading any code of implements, because there were Class before parameters.
+    //even before reading any code of implements, 
+    //because there were Class Name before each of parameters.
     ...  
   }
 ```
