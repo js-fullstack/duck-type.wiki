@@ -42,10 +42,10 @@ The function named 'foo' have worked correctly for long time, but  recently, it 
     ...
   }
 ```
-UT was passed, that means UT might is not enough **OR** error was caused by parameters changed by some of callers. But what if there are hundreds call on the function? Maybe, at last,  we found the error was imported by a **refactor** a week ago, we have remove a property of parameter "config" at that time.
+UT was passed, that means UT might is not enough **OR** error was caused by parameters changed by some of callers. But what if there are hundreds call on the function? Maybe, at last,  we found the error was imported by a **refactor** a week ago, we have removed a property of parameter "config" at that time.
 
 To solve the issues like above, language like Java are better, compiler protect us to avoid many error by **Type/Class Predefine**. but we also pay lot of cost for it. We have to predefine everything, even we only use an object internally or temporarily.
 
-duck-type is JavaScript library, it want to import "Type Checking" into JavaScirpt, to be more exact ["Duck Typeing Checking"](https://en.wikipedia.org/wiki/Duck_typing)
+duck-type is JavaScript library, it try to **alleviate the pain** like above by importing "Type Checking" into JavaScript, to be more exact to say ["Duck Typeing Checking"](https://en.wikipedia.org/wiki/Duck_typing)
 
   
