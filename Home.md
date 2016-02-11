@@ -17,8 +17,8 @@ For example, I don't know what parameter should pass to the function unless I ha
 ```JavaScript
   function foo(config, in) {
     ...
-    //How could y know what are "config" and "in"? 
-    //especially more than 300 lines code write here?
+    // How could y know what are "config" and "in"?
+    // Especially more than 300 lines code write here.
     ...
   }
 ```
@@ -26,9 +26,9 @@ This could not be a problem in Java
 ```Java
   void function foo(Config config, InputStream in) {
     ...
-    //We can know what is "config", and what is "in" clearly, 
-    //even before reading any code of implements, 
-    //because there were Class Name before each of parameters.
+    // We can know what is "config", and what is "in" clearly, 
+    // even before reading any code of implements, 
+    // because there were Class Name before each of parameters.
     ...  
   }
 ```
@@ -38,7 +38,7 @@ The function named 'foo' have worked correctly for long time, but  recently, it 
 ```JavaScript
   function foo(config, in) {
     ...
-    //We have to debug the code line by line, if error stack was hard to understand. 
+    // We have to debug the code line by line, if error stack was hard to understand. 
     ...
   }
 ```
