@@ -1,6 +1,6 @@
 Welcome to "duck-type". 
 
-What is "*duck type*", or what is so-called "*duck typing*"? The description of the term displayed as below was referenced from [wikipedia](https://en.wikipedia.org/wiki/Duck_typing).
+What is "***duck type***", or what is so-called "*duck typing*"? The description of the term displayed as below was referenced from [wikipedia](https://en.wikipedia.org/wiki/Duck_typing).
 
 _The name of the concept refers to the **duck test**, attributed to James Whitcomb Riley, which may be phrased as follows:_
 
