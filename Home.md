@@ -2,11 +2,11 @@ Welcome to "duck-type".
 
 What is "**duck type**", or what is so-called "**duck typing**"? The description of the term displayed as below was referenced from [wikipedia](https://en.wikipedia.org/wiki/Duck_typing).
 
-_The name of the concept refers to the **duck test**, attributed to James Whitcomb Riley, which may be phrased as follows:_
+  _The name of the concept refers to the **duck test**, attributed to James Whitcomb Riley, which may be phrased as follows:_
 
->When I see a bird that walks like a duck and swims like a duck and quacks like a duck, I call that bird a duck.
+  >When I see a bird that walks like a duck and swims like a duck and quacks like a duck, I call that bird a duck.
 
-_In duck typing, a programmer is only concerned with ensuring that objects behave as demanded of them in a given context, rather than ensuring that they are of a specific class._
+  _In duck typing, a programmer is only concerned with ensuring that objects behave as demanded of them in a given context, rather than ensuring that they are of a specific class._
 
 In Java world, duck typing was supported by interface, in JavaScript, duck typing was more nature. We needn't predefine **Class or Date Structure** before we use it. "Object" is enough. Relative to Java, JavaScript is more easy to build up program. That is also one reason of why I like JavaScript.
 
@@ -22,7 +22,7 @@ For example, when I try to reuse a function, but I don't know what parameter sho
     ...
   }
 ```
-This could not be a problem in Java
+This could not be a problem in Java.
 ```Java
   void function foo(Config config, InputStream in) {
     ...
@@ -34,7 +34,7 @@ This could not be a problem in Java
 ```
 
 Another Example:
-The function named 'foo' have worked correctly for long time, but  recently, it dose not work **sometimes**, more strange is 'Unit Test' was passed. What happened? Who changed code??!! 
+The function named 'foo' have worked correctly for long time, but  recently, it dose not work **sometimes**, more strange is 'Unit Test' was passed. What happened? Who changed code? 
 ```JavaScript
   function foo(config, in) {
     ...
@@ -50,7 +50,7 @@ The languages like Java/C/C++ are better to solve the issues like above. Compile
 
 We are not intend to talk about which language is better. The only thing we want to do is try to avoid the drawback cause by missing type define in JavaScript.
 
-duck-type is JavaScript library, it try to **alleviate** the pain like above by importing "Type Checking" into JavaScript, exactly to say ["Duck Typing Test"](https://en.wikipedia.org/wiki/Duck_typing). In fact, the library is one implementation of ["Interface Pattern"]
+duck-type is JavaScript library, it try to **alleviate** the pain like above by importing "Type Checking" into JavaScript, exactly to say ["Duck Typing Test"](https://en.wikipedia.org/wiki/Duck_typing). In fact, the library is one implementation of ["Interface Pattern"](http://).
 
 Let's take a example:
 
@@ -84,11 +84,22 @@ There are some questions about this library often be asked:
 
     Yes, 'duck-type' can do part of work of validation. But there are two reason to use duck-type rather than just writing validation code:
 
-    ** Type define can be more semantic.
+    * Type define can be more semantic, and the way is more unified.
 
-    ** Type define can be reuse, even when define new type.
+    * Type define can be reuse, even when define new type.
 
 * But "duck-type" still could not avoid "Type Error" like language Java/C/C++.
 
     Yes, it couldn't without compiler :) 
 
+    It only can throw Error at run-time. And it is still better than nothing to do. Thinking about this, how many times, we found the root cause was just because the property of "xxx" was undefined, Or String "123" was passed when we expected a Number 123.
+
+* Do we need define everything before used ? Just like what we have done in the Java?
+
+    No, absolutely not. It will be boring and tedious if you do this. 
+
+    Just use it at coarse-grained interface. For example: Facade Interface, published API. Published Type as part of your API was make your program more readable. 
+
+    Or used it somewhere you have teamwork with others. Defensive programming is necessary at this time.
+
+Fine. that is all. Please see ["Getting Started"](http://) if you still have interesting of the library: duck-type.
