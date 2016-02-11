@@ -17,15 +17,19 @@ For example, I don't know what parameter should pass to the function unless I ha
 ```JavaScript
   function foo(config, in) {
     ...
-    //How could y know what are "config" and "in"? especially more than 300 lines code write here?
-    
+    //How could y know what are "config" and "in"? 
+    //especially more than 300 lines code write here?
+    ...
   }
 ```
 This could not be a problem in Java
 ```Java
   void funciton(Config config, InputStream in) {
     ...
-    //We can know what is config, and what is in clearly, there were Class before parameter.  
+    //We can know what is "config", and what is "in" clearly, 
+    //there were Class before parameters.
+    ...  
   }
+```
   
 
