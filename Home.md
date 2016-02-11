@@ -82,7 +82,7 @@ There are some questions about this library often be asked:
 
 * **Why don't write validation code at begin of the code?**
 
-    Yes, 'duck-type' can do part of work of validation. But there are two reasons to use duck-type rather than just writing validation code:
+    Yes, 'duck-type' can do part of work of validation. But there are two reasons to use duck-type rather than just to write validation code:
 
     * Type define can be more semantic, and the way is more simple and more unified.
 
