@@ -28,7 +28,7 @@ This could not be a problem in Java
     ...
     // We can know what is "config", and what is "in" clearly, 
     // even before reading any code of implements, 
-    // because there were Class Name before each of parameters.
+    // because there were Class declared before each of parameters.
     ...  
   }
 ```
@@ -44,7 +44,7 @@ The function named 'foo' have worked correctly for long time, but  recently, it 
 ```
 UT was passed, that means UT might is not enough **OR** error was caused by parameters changed by some of callers. But what if there are hundreds call on the function? Maybe, at last,  we found the error was imported by a **refactor** a week ago, we have removed a property of parameter "config" at that time.
 
-"Build up easily, but maintain hardly" is impression of JavaScript for many peoples.  
+"Build up easily, but maintain hardly" is impression of JavaScript for many peoples. Many error was just because we are dealing with unexpected arguments.  
 
 The languages like Java/C/C++ are better to solve the issues like above. Compiler protect us to avoid many error by **Type/Class Predefine**. but we also pay lot of cost for it meanwhile. We have to predefine everything, even we only use an object internally or temporarily.
 
@@ -52,4 +52,28 @@ We are not intend to talk about which language is better. The only thing we want
 
 duck-type is JavaScript library, it try to **alleviate** the pain like above by importing "Type Checking" into JavaScript, exactly to say ["Duck Typing Test"](https://en.wikipedia.org/wiki/Duck_typing). In fact, the library is one implementation of ["Interface Pattern"]
 
-  
+Let's take a example:
+
+Suppose, we have predefined type "Config" and "InputStream" already.
+```JavaScript
+  duck.type('Config', {         // here, we define a type named 'Config'
+    size: Number,              // the object must have the property named size, and the value of it must be a number
+    buffered: Boolean,         // ...  
+    outputFilePath: String     // ...
+  });
+```
+
+```JavaScript
+  duck.type('InputStream', {         // here, we define a type named 'InputStream'
+    read: Function                  // the object must have the method named read
+  });
+```
+
+Then, we can use it at anywhere like this:
+```JavaScript
+  function foo(config, in) {
+    duck(config, in).are(duck.Config, duck.InputStream);   // put this always first line after function declaration.
+    ...
+  }
+```
+Now, whenever we open the code, we can know what is exactly the parameter "Config" and "In". And the special Error will be thrown if illegal arguments was passed in. 
