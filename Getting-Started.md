@@ -1,5 +1,3 @@
-## Getting Started 
-
 Currently, duck-type can only support version on NodeJS:
 ```Bash
    npm install duck-type
