@@ -10,7 +10,7 @@ _In duck typing, a programmer is only concerned with ensuring that objects behav
 
 In Java world, duck typing was supported by interface, in JavaScript, duck typing was more nature. We needn't predefine **Class or Date Structure** before we use it. 'Object' is enough. Relative to Java, JavaScript is more easy to use. That is also why I like JavaScript.
 
-But when program was grown up bigger and bigger, or I have to teamwork with other peoples sometimes, I began to miss **Type/Class**. 
+But when program was grown up bigger and bigger, or I have to teamwork with other peoples sometimes, I began to miss **Type/Class** more and more. 
 
 For example, when I try to reuse a function, but I don't know what parameter should pass to the function unless I have read full of the code. I mean,
 
@@ -44,8 +44,10 @@ The function named 'foo' have worked correctly for long time, but  recently, it 
 ```
 UT was passed, that means UT might is not enough **OR** error was caused by parameters changed by some of callers. But what if there are hundreds call on the function? Maybe, at last,  we found the error was imported by a **refactor** a week ago, we have removed a property of parameter "config" at that time.
 
-To solve the issues like above, language like Java are better, compiler protect us to avoid many error by **Type/Class Predefine**. but we also pay lot of cost for it. We have to predefine everything, even we only use an object internally or temporarily.
+The languages like Java/C/C++ are better to solve the issues like above. Compiler protect us to avoid many error by **Type/Class Predefine**. but we also pay lot of cost for it. We have to predefine everything, even we only use an object internally or temporarily.
 
-duck-type is JavaScript library, it try to **alleviate the pain** like above by importing "Type Checking" into JavaScript, to be more exact to say ["Duck Typeing Checking"](https://en.wikipedia.org/wiki/Duck_typing)
+We are not intend to talk about which language is better. The only thing we want to do is try to avoid the drawback cause by missing type define in JavaScript.
+
+duck-type is JavaScript library, it try to **alleviate** the pain like above by importing "Type Checking" into JavaScript, exactly to say ["Duck Typing Test"](https://en.wikipedia.org/wiki/Duck_typing). In fact, the library is one implementation of ["Interface Pattern"]
 
   
