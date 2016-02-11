@@ -80,21 +80,21 @@ Now, whenever we open the code, we can know what is exactly the parameter "Confi
 
 There are some questions about this library often be asked:
 
-* Why don't write validation code at begin of the code?
+* **Why don't write validation code at begin of the code?**
 
-    Yes, 'duck-type' can do part of work of validation. But there are two reason to use duck-type rather than just writing validation code:
+    Yes, 'duck-type' can do part of work of validation. But there are two reasons to use duck-type rather than just writing validation code:
 
     * Type define can be more semantic, and the way is more unified.
 
     * Type define can be reuse, even when define new type.
 
-* But "duck-type" still could not avoid "Type Error" like language Java/C/C++.
+* **But "duck-type" still could not avoid "Type Error" like language Java/C/C++.**
 
     Yes, it couldn't without compiler :) 
 
     It only can throw Error at run-time. And it is still better than nothing to do. Thinking about this, how many times, we found the root cause was just because the property of "xxx" was undefined, Or String "123" was passed when we expected a Number 123.
 
-* Do we need define everything before used ? Just like what we have done in the Java?
+* **Do we need define everything before used ? Just like what we have done in the Java?**
 
     No, absolutely not. It will be boring and tedious if you do this. 
 
