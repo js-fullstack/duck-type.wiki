@@ -12,7 +12,7 @@ In Java world, duck typing was supported by interface, in JavaScript, duck typin
 
 But when program was grown up bigger and bigger, or I have to teamwork with other peoples sometimes, I began to miss **Type/Class**. 
 
-For example, I don't know what parameter should pass to the function unless I have read full of the code. I mean,
+For example, when I try to reuse a function, but I don't know what parameter should pass to the function unless I have read full of the code. I mean,
 
 ```JavaScript
   function foo(config, in) {
