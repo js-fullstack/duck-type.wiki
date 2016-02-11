@@ -17,8 +17,8 @@ For example, when I try to reuse a function, but I don't know what parameter sho
 ```JavaScript
   function foo(config, in) {
     ...
-    // How could y know what are "config" and "in"?
-    // Especially more than 300 lines code and a few comments write here.
+    // How could u know what are "config" and "in"?
+    // Especially more than 300 lines code but a few comments write here.
     ...
   }
 ```
