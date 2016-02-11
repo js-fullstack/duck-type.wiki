@@ -77,3 +77,7 @@ Then, we can use it at anywhere like this:
   }
 ```
 Now, whenever we open the code, we can know what is exactly the parameter "Config" and "In". And the special Error will be thrown if illegal arguments was passed in. 
+
+There are some questions about this library often be asked:
+* Why don't write validation code at begin of the code? 
+
