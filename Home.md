@@ -125,4 +125,4 @@ What we really hope is such syntax like below can be supported in JavaScript, no
 ```
 Like thus, existing code can be compatible and you also get benefit if you declare type, whether from checking arguments at run-time or code hitting from IDE. Ok, come back, we got so off-topic :) 
 
-Fine. that is all. Please see ["Getting Started"](http://) if you still have interesting of the library: duck-type.
+Fine. that is all. Please see ["Getting Started"](https://github.com/js-fullstack/duck-type/wiki/Getting-Started) if you still have interesting of the library: duck-type.
