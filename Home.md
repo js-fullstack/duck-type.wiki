@@ -92,7 +92,7 @@ There are some questions about this library often be asked:
 
     Yes, it couldn't without compiler :) 
 
-    It only can throw Error at run-time. And it is still better than nothing to do. Thinking about this, how many times, we found the root cause was just because the property of "xxx" was undefined, Or String "123" was passed when we expected a Number 123.
+    It only can throw Error at run-time. And even so, it is still better than nothing to do. Thinking about this, how many times, we found the root cause was just because the property of "xxx" was undefined, Or String "123" was passed when we expected a Number 123.
 
 * **Do we need define everything before used ? Just like what we have done in the Java?**
 
@@ -100,6 +100,29 @@ There are some questions about this library often be asked:
 
     Just use it at coarse-grained interface. For example: Facade Interface, published API. Published Type as part of your API was make your program more readable. 
 
-    Or used it somewhere you have teamwork with others. Defensive programming is necessary at this time.
+    Or used it somewhere you have teamwork with others. Defensive programming is necessary at this time, 
+
+What we really hope is such syntax like below can be supported in JavaScript, not only in ECMAScript, but also in browsers:
+```JavaScript
+
+  type Config {  // type define support by language feature
+    size: Number
+    ...
+  }
+  
+  // Both function listed below can be supported
+  function foo(config) { // it is legal, just like right now. It means we don't care what is config 
+    ...
+  }
+
+  function(Config config) { // it also is legal, It means the Error will be thrown at run-time if incompatible argument passed in. 
+    ...
+  }
+
+  Config function create() {  // same as return value, just checked in run-time if you declared type. 
+     ...
+  }
+```
+Like thus, existing code can be compatible and you also get benefit if you declare type, whether from checking at run-time or code hitting from IDE. Ok, stop, that is not my call. 
 
 Fine. that is all. Please see ["Getting Started"](http://) if you still have interesting of the library: duck-type.
