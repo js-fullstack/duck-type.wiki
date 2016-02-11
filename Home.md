@@ -42,7 +42,7 @@ The function named 'foo' have worked correctly for long time, but  recently, it 
     ...
   }
 ```
-UT was passed, that means UT might is not enough **OR** error was caused by parameters changed by some of callers. But what if there are hundreds call on the function? Maybe, at last,  we found the error was imported by a **refactor** a week ago, we have removed a property of parameter "config" at that time.
+One of possible root cause was that parameters was changed by some of callers. But what if there are hundreds call on the function? Maybe, at last,  we found the error was imported by a **refactor** a week ago, we have removed a property of parameter "config" at that time.
 
 "Build up easily, but maintain hardly" is impression of JavaScript for many peoples. Many error was just because we are dealing with unexpected arguments.  
 
