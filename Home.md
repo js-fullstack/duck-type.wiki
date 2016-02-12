@@ -102,27 +102,4 @@ There are some questions about this library often be asked:
 
     Or used it somewhere you have teamwork with others. Defensive programming is necessary at this time, 
 
-What we really hope is such syntax like below can be supported in JavaScript, not only in ECMAScript, but also in browsers:
-```JavaScript
-
-  type Config {  // type define support by language feature
-    size: Number
-    ...
-  }
-  
-  // Both function listed below can be supported
-  function foo(config) { // it is legal, just like right now. It means we don't care what is config 
-    ...
-  }
-
-  function(Config config) { // it also is legal, It means the Error will be thrown at run-time if incompatible argument passed in. 
-    ...
-  }
-
-  Config function create() {  // same as return value, just checked in run-time if you declared type. 
-     ...
-  }
-```
-Like thus, existing code can be compatible and you also get benefit if you declare type, whether from checking arguments at run-time or code hitting from IDE. Ok, come back, we got so off-topic :) 
-
 Fine. that is all. Please see ["Getting Started"](https://github.com/js-fullstack/duck-type/wiki/Getting-Started) if you still have interesting of the library: duck-type.
