@@ -10,7 +10,7 @@ And, import it like below in your code:
 ```JavaScript
 var duck = require('duck-type').instance();
 ```
-Here `duck` was just a variable, you can change it to any variable which you like, but we just use ***"duck"*** to reference it in following document.
+Here `duck` was just a variable, you can change it to any variable which you like, but we just use ***"duck"*** to reference it in following document. It is the entry point of our library. 
 
 ### is, are
 
