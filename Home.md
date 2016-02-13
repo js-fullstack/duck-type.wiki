@@ -1,6 +1,6 @@
 Welcome to JavaScript library "duck-type", which provide a natural way to define and validate your data structure in JavaScript. 
 
-What is "**duck type**", or what is so-called "**duck typing**"? The description of the term displayed as below was referenced from [wikipedia](https://en.wikipedia.org/wiki/Duck_typing).
+What is "**duck type**", or what is so-called "**duck typing**"? The description of the term was shown as below which referenced from [wikipedia](https://en.wikipedia.org/wiki/Duck_typing).
 
 >The name of the concept refers to the **duck test**, attributed to James Whitcomb Riley, which may be phrased as follows:    
     **_When I see a bird that walks like a duck and swims like a duck and quacks like a duck, I call that bird a duck._**        
