@@ -44,7 +44,7 @@ The function named 'foo' have worked correctly for long time, but  recently, it 
 ```
 One of possible root cause was that parameters was changed by some of callers. But what if there are hundreds call on the function? Maybe, at last,  we found the error was imported by a **refactor** a week ago, we have removed a property of parameter "config" at that time.
 
-"Build up easily, but maintain hardly" is impression of JavaScript for many peoples. Many error were just because we are dealing with unexpected arguments.  
+"Build up easily, but maintain hardly" is impression of JavaScript for many peoples. Many errors were occured just because we are dealing with unexpected arguments.  
 
 The languages like Java/C/C++ are better to solve the issues like above. Compiler protect us to avoid many error by **Type/Class Predefine**. but we also pay lot of cost for it meanwhile. We have to predefine everything, even we only use an object internally or temporarily.
 
