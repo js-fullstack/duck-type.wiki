@@ -1,4 +1,4 @@
-Welcome to "duck-type". 
+Welcome to JavaScript library "duck-type", which provide a natural way to define and validate your data structure in JavaScript. 
 
 What is "**duck type**", or what is so-called "**duck typing**"? The description of the term displayed as below was referenced from [wikipedia](https://en.wikipedia.org/wiki/Duck_typing).
 
