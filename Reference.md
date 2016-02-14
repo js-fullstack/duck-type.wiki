@@ -10,7 +10,7 @@ And, import it like below in your code:
 ```JavaScript
 var duck = require('duck-type').instance();
 ```
-Here `duck` was just a variable, you can change it to any variable which you like, but we just use ***"duck"*** to reference it in following document. It is the entry point of our library. `x`,`y`,`z` will be used as reference variable which need to be verify.
+Here `duck` was just a variable, you can change it to any variable which you like, but we just use ***"duck"*** to reference it in following document. It is the entry point of our library. `x`,`y`,`z`... will be used as reference variable which need to be verify.
 
 ### is, are
 
@@ -38,9 +38,9 @@ The following Build-In was supported:
   duck(x).is(Boolean);    // both true, or new Boolean(true) can be passed
   duck(x).is(Date);       // var d = new Date(), d can be passed
   duck(x).is(Array);      // any array will be passed
-  duck(x).is(Object);     // any object can be passed, include {}, new Object(), null,1,'hello',new Date() but undefined can not be passed
+  duck(x).is(Object);     // any thing except "undefined" can be passed, include {}, new Object(), null,1,'hello',new Date(), even function(){}
   duck(x).is(Function);   // any function can be passed.
-  duck(x).is(RegExp);     // both /^\.*$/ or new RegExp('/^\.*$/') can be passed
+  duck(x).is(RegExp);     // both /^\.*$/ or new RegExp('^\.*$') can be passed
 
 ```
 
@@ -62,7 +62,26 @@ The following Build-In was supported:
 
 #### Constructor
 
+In JavaScript, a function can be "Constructor". Example:
+```JavaScript
+  function Person(name, age) {
+    this.name = name || '';
+    this.age = age || 10;
+  }
+
+  Person.prototype = {
+    ...
+  }
+```
+This can be supported in "duck-type". Example:
+```JavaScript
+  duck(x).is(Person);   //Person is Constructor function
+```
+In fact, all of build-in type were implemented by Constructor function verify.
+
 #### Prototype
+
+"prototype" was also supported by "duck-type", see details in ***"Operator duck.asPrototype"***
 
 ### Validation function & Alias
 
@@ -111,6 +130,23 @@ Here, we defined a "duck type" named "Person", and an object can be seen as a "P
 #### and
 
 #### or
+
+#### asPrototype
+
+Sometimes, the object was create from a prototype object, like:
+```JavaScript
+  var Person = {                     // here, "Person" is prototype object
+    name : '',
+    age: 10
+  }
+
+  var x = Object.create(Person);    // here, "x" is created by prototype "Person"
+```
+
+`duck.asPrototype` was designed as to verify prototype. Example:
+```JavaScript
+  duck(x).is(duck.asPrototype(Person));
+``` 
 
 #### optional
 
