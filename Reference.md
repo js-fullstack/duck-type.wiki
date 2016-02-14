@@ -102,7 +102,7 @@ It has been supported like:
   duck(x).is(Object);      // it will passed;
 ```
 
-### Validation function & Alias
+### Validation function
 
 #### Validation function
 
@@ -117,8 +117,6 @@ We can define a callback function as a validator. For example, we want make sure
 * true/false should be return in validator function.
 * `duck.is` can be used in validator function, it will return true if test passed, **BUT**, it will return false if test failure rather than thrown any 'Error', just like in **"mute block"**.
 
-
-#### Alias 
 
 ### Array
 
@@ -151,6 +149,8 @@ All of verify above, we called them **inline verify**, relative to them, we also
 ```
 Here, we defined a "duck type" named "Person", and an object can be seen as a "Person" is it has properties "name", "age", "birthday", and types of them must be "String", "Number", "Date", and it also must have method named "sayHello"   
 
+
+#### Alias 
 
 #### Reuse Definition
 
