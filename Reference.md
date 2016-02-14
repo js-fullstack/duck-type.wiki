@@ -83,6 +83,18 @@ In fact, all of build-in type were implemented by Constructor function verify.
 
 "prototype" was also supported by "duck-type", see details in ***"Operator duck.asPrototype"***
 
+#### Inherited
+
+Inherited in JavaScript could be like this:
+```JavaScript
+  function Person() { ... }           // constructor of "Person"
+
+  function Student() { ... }          // constructor of "Student"
+
+  Student.prototype = new Person();   // now, "Student" was inherited from "Person"
+
+  var x = new Student();
+
 ### Validation function & Alias
 
 #### Validation function
