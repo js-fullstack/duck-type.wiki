@@ -10,21 +10,53 @@ And, import it like below in your code:
 ```JavaScript
 var duck = require('duck-type').instance();
 ```
-Here `duck` was just a variable, you can change it to any variable which you like, but we just use ***"duck"*** to reference it in following document. It is the entry point of our library. 
+Here `duck` was just a variable, you can change it to any variable which you like, but we just use ***"duck"*** to reference it in following document. It is the entry point of our library. `x`,`y`,`z` will be used as reference variable which need to be verify.
 
 ### is, are
 
-### Type define & Inline validation
+#### is
+`duck.is` is used to verify the type of single variable. Example:
+```JavaScript
+  duck(x).is(Number);   // the statement will return true if x a is Number;
+```
+The "true" will be return if test passed. If test is not passed, the **"Error" will be thrown** in most situation except in ***"mute block"***, we will introduce "mute block" later.
 
-#### type
+#### are
+`duck.are` is used to verify multiple variables. Example:
+```JavaScript
+  // the statement will return true if x a is Number and y is a String, and z is a Date ;
+  duck(x, y, z).are(Number, String, Date);   
+```
+The behavior of `duck.are` is as same as 'duck.is' 
 
 ### Build-In type
+
+The following Build-In was supported:
+```JavaScript
+  duck(x).is(String);     // both 'hello' or new String('hello') can be passed
+  duck(x).is(Number);     // both 1, 1.1 or new Number(1) can be passed
+  duck(x).is(Boolean);    // both true, or new Boolean(true) can be passed
+  duck(x).is(Date);       // var d = new Date(), d can be passed
+  duck(x).is(Array);      // any array will be passed
+  duck(x).is(Object);     // any object can be passed, include "{}", new Object(), null, but undefined can not be passed
+  duck(x).is(Function);   // any function can be passed.
+  duck(x).is(RegExp);     // both /^\.*$/ or new RegExp('/^\.*$/') can be passed
+
+```
 
 ### Null & undefined
 
 #### NULL
+`null` can be verified by `duck.NULL`. Example:
+```JavaScript
+  duck(x).is(duck.NULL);
+```
 
 #### UNDEFINED
+`undefined` can be verified by `duck.UNDEFINED`. Example:
+```JavaScript
+  duck(x).is(duck.UNDEFINED);
+```
 
 ### Class/Constructor & Prototype 
 
@@ -51,6 +83,24 @@ Here `duck` was just a variable, you can change it to any variable which you lik
 #### Basic
 
 #### Nest Object
+
+### Type define & Inline validation
+
+#### Type define
+
+All of verify above, we called them **inline verify**, relative to them, we also can predefine "Type", then reuse them when verifying. 
+
+`duck.type` is used to define a new **"type"**. Example:
+```JavaScript
+  duck.type('Person', {
+    name: String,
+    age: Number,
+    birthday: Date,
+    sayHello: Function
+  })
+```
+Here, we defined a "duck type" named "Person", and an object can be seen as a "Person" is it has properties "name", "age", "birthday", and types of them must be "String", "Number", "Date", and it also must have method named "sayHello"   
+
 
 #### Reuse Definition
 
