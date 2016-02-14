@@ -93,7 +93,14 @@ Inherited in JavaScript could be like this:
 
   Student.prototype = new Person();   // now, "Student" was inherited from "Person"
 
-  var x = new Student();
+  var x = new Student();              // x is a instance of "Student" and "Person"
+```
+It has been supported like:
+```JavaScript
+  duck(x).is(Student);     // it will be passed;
+  duck(x).is(Person);      // it also will be passed;
+  duck(x).is(Object);      // it will passed;
+```
 
 ### Validation function & Alias
 
