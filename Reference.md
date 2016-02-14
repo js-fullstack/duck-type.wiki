@@ -106,6 +106,18 @@ It has been supported like:
 
 #### Validation function
 
+We can define a callback function as a validator. For example, we want make sure variable "x" should be positive number:
+```JavaScript
+  duck(x).is(function(value) {                     // the value of "x" will be passed to parameter "value" when validator function was called.
+    return duck(value).is(Number) && value > 0;    // the "true/false" must be return in validator function
+  }); 
+```
+***Comments***
+* value will be passed as target object which is waiting for verifying.
+* true/false should be return in validator function.
+* `duck.is` can be used in validator function, it will return true if test passed, **BUT**, it will return false if test failure rather than thrown any 'Error', just like in **"mute block"**.
+
+
 #### Alias 
 
 ### Array
@@ -149,6 +161,8 @@ Here, we defined a "duck type" named "Person", and an object can be seen as a "P
 #### and
 
 #### or
+
+#### validator
 
 #### asPrototype
 
