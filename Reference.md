@@ -115,17 +115,36 @@ We can define a callback function as a validator. For example, we want make sure
 ***Comments***
 * value will be passed as target object which is waiting for verifying.
 * true/false should be return in validator function.
-* `duck.is` can be used in validator function, it will return true if test passed, **BUT**, it will return false if test failure rather than thrown any 'Error', just like in **"mute block"**.
-
+* `duck.is` or `duck.are` can be used in validator function, it will return true if test passed, **BUT**, it will return false if test failure rather than thrown any 'Error', just like in **"mute block"**.
 
 ### Array
 
+"duck-type" support "Array" very flexibly, there are three pattern to verify an object is a instance of "Array".
+
 #### Pattern one
+
+```JavaScript
+  duck(x).is([]);     // it is as same as duck(x).is(Array);
+```
+
+The test will be passed, if x is an instance of Array, don't care whether length of the array or type of each element in the array.
 
 #### Pattern two
 
+```JavaScirpt
+  duck(x).is([Number]);  // any type define which we mentioned above can put into here, like duck(x).is(String)
+```
+
+This is equivalent of Array definition in 'Java'. The test will be passed if x is an instance of Array, **and** each element of the array must be a Number (empty will also be passed).
+
 #### Pattern three
 
+```JavaScript
+  duck(x).is([String, Number, Date]);
+```
+
+The test will be passed if x is an instance of Array, and the length of the array must great or equals 3, the type of the first element must be a String, the second must be a Number, the third must be a Date.
+ 
 ### Object
 
 #### Basic
