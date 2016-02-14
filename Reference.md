@@ -38,7 +38,7 @@ The following Build-In was supported:
   duck(x).is(Boolean);    // both true, or new Boolean(true) can be passed
   duck(x).is(Date);       // var d = new Date(), d can be passed
   duck(x).is(Array);      // any array will be passed
-  duck(x).is(Object);     // any object can be passed, include "{}", new Object(), null, but undefined can not be passed
+  duck(x).is(Object);     // any object can be passed, include {}, new Object(), null,1,'hello',new Date() but undefined can not be passed
   duck(x).is(Function);   // any function can be passed.
   duck(x).is(RegExp);     // both /^\.*$/ or new RegExp('/^\.*$/') can be passed
 
