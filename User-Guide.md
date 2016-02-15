@@ -223,7 +223,21 @@ After type define, we can reference it by **"duck.XXX"**, "XXX" was name of type
   duck(x).is(duck.Person);
 ```
 
-There is a **convention** when naming type in "duck-type", the name of type must be a legal variable in JavaScript, and first character must be a **capital letter** 
+There is a **convention** when naming type in "duck-type", the name of type must be a legal variable in JavaScript, and first character must be a **capital letter**
+
+**"Validator function"** can also be defined as a "Type"
+```JavaScript
+  duck.type('Integer', function() {
+    return duck(value).is(Number) &&
+      value % 1 === 0 &&
+      value >= -2147483648 && value <= 2147483647
+  }); 
+```
+Know, we can use it like:
+
+```JavaScript
+  duck(x).is(duck.Integer);
+```
 
 #### Alias
 
@@ -234,10 +248,68 @@ Alias was also supported by `duck.type`
 Here, "Double" was alias of Number. 
 
 #### Reuse Definition
+"Type" which already defined can be used when we define new "type", for example, if ***"duck.Ineger"*** have been defined already (see example above):
+```JavaScript
+  duck.type('Person',{
+    id: duck.Integer,     // here, we reuse Integer which we have defined before
+    name: String
+    ...
+  });
+```
+
+For another example, "Skill" was a type:
+```JavaScript
+  duck.type('Skill',{
+    name: String,
+    level: duck.Integer    // here, we reuse Integer which we have defined before
+  });
+```
+Then, we can reuse definition of "Skill" like:
+```JavaScript
+  duck.type('Person',{
+    id: duck.Integer,      // here, we reuse Integer which we have defined before
+    name: String
+    ...
+    skills:[duck.Skill]    // here, we reuse Skill which we have defined before
+  });
+```
+
+Base on this, we can build up reusable "Type" in our program.
 
 #### Partially
 
+In some scenario, we have defined a "Big" type already, for example:
+```JavaScript
+  duck.type('Person',{
+    name: {                     // property "name" is a "Nest Object" declaration.
+      first: String,
+      last: String
+    },
+    email: String,
+    skills: [{                  // property "skills" is Array declaration. Each element of it is also a "Next Object" declaration
+      name:String,
+      Level:String
+    }]
+  });
+```
+
+But what we deal with in current program is just a part of "Person", for example, name of "Person":
+```JavaScript
+  duck(x).is(duck.Person.name)   // thus, "first: String" and "last: String" are required properties of x. 
+```
+We call verification like this **"Partially"**. It is useful when we deal with "Type" which defined by other team.
+
+We can define new "Type" even base on **"Partially"**, for example:
+```JavaScript
+  duck.type('Contact',{
+    id: duck.Ineger,               // here, we reuse Integer which we have defined before
+    userName: duck.Person.name,    // here, we partially reuse Person, property name 
+    mail: duck.Person.email        // here, we partially reuse Person, property email
+  });
+```
+
 ### Operator
+
 
 #### and
 
