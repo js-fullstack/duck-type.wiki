@@ -220,4 +220,4 @@ In Java world, we often need make sure a Object must implement Interface A, Inte
 Here, we want to make sure the value of 'x' must implement type 'Config', and type 'Query', that means in duck typing world, x can used as a 'Config' object, and also can be used as 'Query' object at same time. 
 
 ------------------
-Now, It might be time to know details about the library. Please see [**"Reference"**](https://github.com/js-fullstack/duck-type/wiki/Reference)
+Now, It might be time to know details about the library. Please see [**"User Guide"**](https://github.com/js-fullstack/duck-type/wiki/User-Guide)
