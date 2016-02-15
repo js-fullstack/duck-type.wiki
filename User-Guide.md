@@ -143,19 +143,69 @@ This is equivalent of Array definition in 'Java'. The test will be passed if x i
   duck(x).is([String, Number, Date]);
 ```
 
-The test will be passed if x is an instance of Array, and the length of the array must great or equals 3, the type of the first element must be a String, the second must be a Number, the third must be a Date.
+The test will be passed if "x" is an instance of Array, and the length of the array must great or equals 3, the type of the first element must be a String, the second must be a Number, the third must be a Date.
  
 ### Object
 
 #### Basic
+"duck-type" support Object in **a natural way**, Example:
+```JavaScript
+  duck(x).is({
+    name: String,
+    birthday: Date,
+    address: String,
+    sendEmail: Function
+  });
+```
+See, It's easy to understand, we needn't to design additional grammar. 
+
+**Note:** The test will passed only if the properties declared here must be matched exactly, Including name of properties and type of them. **But**, it doesn't matter if x has others properties of method which not be declared here.
+```JavaScirpt
+var x = {                       // it can be passed duck type test
+  name:'foo',
+  birthday: new Date(),
+  address: 'somewhere',        
+  city: 'New York',             // additional property couldn't cause test failure.
+  sendEmail: function() {...},
+  sayHello: function() {...}    // additional method couldn't cause test failure.
+};
+```
+```JavaScirpt
+var x = {                       // it could not be passed duck type test because missing method "sandEmail"
+  name:'foo',
+  birthday: new Date(),
+  address: 'somewhere, US'
+};
+```
+That is so-call **"duck type test"**.
 
 #### Nest Object
 
+Complicated Object Structure was supported, for example:
+
+```JavaScript
+  duck(x).is({
+    name: {                     // property "name" is a "Nest Object" declaration.
+      first: String,
+      last: String
+    },
+    email: String,
+    skills: [{                  // property "skills" is Array declaration. Each element of it is also a "Next Object" declaration
+      name:String,
+      Level:String
+    }]
+  }); 
+```
+
 ### Type define & Inline validation
+
+#### Inline validation
+
+All of examples above, `duck(x).is(...)` validate type/structure of x directly, we call them **"Inline validation"**.
 
 #### Type define
 
-All of verify above, we called them **inline verify**, relative to them, we also can predefine "Type", then reuse them when verifying. 
+Relative to **"Inline validation"**, we also can **"Predefine Type"**, then reuse them when verifying. 
 
 `duck.type` is used to define a new **"type"**. Example:
 ```JavaScript
@@ -168,8 +218,20 @@ All of verify above, we called them **inline verify**, relative to them, we also
 ```
 Here, we defined a "duck type" named "Person", and an object can be seen as a "Person" is it has properties "name", "age", "birthday", and types of them must be "String", "Number", "Date", and it also must have method named "sayHello"   
 
+After type define, we can reference it by **"duck.XXX"**, "XXX" was name of type, for example continue above:
+```JavaScript
+  duck(x).is(duck.Person);
+```
 
-#### Alias 
+There is a **convention** when naming type in "duck-type", the name of type must be a legal variable in JavaScript, and first character must be a **capital letter** 
+
+#### Alias
+
+Alias was also supported by `duck.type`
+```JavaScript
+  duck.type('Double',Number);
+```
+Here, "Double" was alias of Number. 
 
 #### Reuse Definition
 
