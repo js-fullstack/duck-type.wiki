@@ -1,3 +1,47 @@
+### Content Table
+* [Preface](#preface)
+* [is, are](#is-are)
+  * [is](#is)
+  * [are](#are)
+* [Build-In type](build-In-type)
+* [Null & undefined](#null--undefined)
+  * [NULL](#null)
+  * [UNDEFINED](#undefined)
+* [Class/Constructor & Prototype](#classconstructor--prototype)
+  * [Constructor](#constructor)
+  * [Prototype](#prototype)
+  * [Inherited](#inherited)
+* [Validation function](#validation-function)
+* [Array](#array)
+  * [Pattern one](#pattern-one)
+  * [Pattern two](#pattern-two)
+  * [Pattern three](#pattern-three)
+* [Object](#object)
+  * [Basic](#basic)
+  * [Nest Object](#nest-object)
+* [Type define & Inline validation](#type-define--inline-validation)
+  * [Inline validation](#inline-validation)
+  * [Type define](#type-define)
+  * [Alias](#alias)
+  * [Reuse Definition](#reuse-definetion)
+  * [Partially](#partially)
+* [Operator](#operator)
+  * [and](#and)
+  * [or](#or)
+  * [optional](#optional)
+  * [nullable](#nullable)
+  * [parameterize](#parameterize)
+  * [asPrototype](#asPrototype)
+* [Mute](#mute)
+  * [mute(function)](#mutefunction)
+  * [mute(true/false)](#mutetruefalse)
+* [Mock](#mock)
+* [validation function](#validation-function)
+* [Instance & bind](#Instance--bind)
+  * [instance](#instance)
+  * [exports with node module](#exports-with-node-module)
+
+
 ### Preface
 
 Most concept of "duck-type" was introduced in ["Home"](https://github.com/js-fullstack/duck-type/wiki/Home) page. Reading ["Getting Started"](https://github.com/js-fullstack/duck-type/wiki/Getting-Started) might be a good beginning to know about the library. This document was intended to show the details about using "duck-type".
@@ -310,15 +354,76 @@ We can define new "Type" even base on **"Partially"**, for example:
 
 ### Operator
 
-
 #### and
+
+We can use `duck.and` to verify an object is compatible with multiple type definition at same time, just like we have done with **"Interface"** in Java. For example :
+
+```JavaScript
+  duck.type('Foo', {
+    name: String,
+    birthday: Date
+  });
+
+  duck.type('Savable', {
+    save: Function
+  })
+
+  var person = {
+    name : 'test',
+    birthday: new Date(),
+    save: function() {...}
+  }
+
+  duck(person).is(duck.and(duck.Foo, duck.Savable));  // it will be passed. 
+```
 
 #### or
 
-#### validator
+Sometimes, the parameters can be be an object with different type, many examples like this can be seen in **"JQuery"**. duck-type support `duck.or` for this case.
+
+```JavaScript
+  duck.type('Config', {
+     ....
+  });
+
+  duck(x).is(duck.or(String, duck.Config));    // it will be passed, if x is either a String or a Config object  
+```
+
+#### optional
+
+`duck.optional` means it can be undefined, but if it has value, it must be a some type, for example:
+
+```JavaScript
+  duck.type('Person', {
+    name: String,
+    birthday: duck.optional(Date)    // the property 'birthday' is optional, it can be undefined or an instance of Date 
+  })
+```
+
+#### nullable
+
+Like `duck.optional` above, nullable means value can be null or some type:
+
+```JavaScript
+    
+```
+```JavaScript
+  duck(x).is(duck.nullable(String));  // it can be passed if x is a String, or null. 
+```
+
+#### parameterize
+
+The type definition can include parameter, for example:
+
+```JavaScript
+  duck.type('VARCHAR', function(value, length) {              // here, 'VARCHAR' was defined
+    return duck(value).is(String) && value.lenght <= lenght;
+  });
+
+  duck(x).is(VARCHAR(20))                                     // the value '20' will be passed to validation function as agument 'lenght', and 'x' will be pass to validation function as argument value.
+```
 
 #### asPrototype
-
 Sometimes, the object was create from a prototype object, like:
 ```JavaScript
   var Person = {                     // here, "Person" is prototype object
@@ -334,22 +439,106 @@ Sometimes, the object was create from a prototype object, like:
   duck(x).is(duck.asPrototype(Person));
 ``` 
 
-#### optional
-
-#### nullable
-
-#### parameterize
-
 ### Mute
+`duck.is` or `duck.are` will throw `IncompatibleTypeError` if duck type test failed. It also can be return false, if we use **"mute function"** or **"mute true/false"**
 
-### mute(function)
+#### mute(function)
+```JavaScript
+  duck.mute(function() {      // this is mute function, or so-called mute block
+    if(duck(x).is(String)) {  // it will return false, rather than throw `IncompatibleTypeError`
+      //do something
+    } else {
+      ...
+    };      
+  });
+```
+#### mute(true/false)
 
-### mute(true/false)
+`mute(true) or mute(false)` can also be used, some result with **"mute block"**
+```JavaScript
+  duck.mute(true);
+  try {
+    if(duck(x).is(String)) {  // it will return false, rather than throw `IncompatibleTypeError`
+      //do something
+    } else {
+      ...
+    };   
+  } finally {
+    duck.mute(false);        // put them in try/finally block is recommended.
+  }
+  ...
+
+```
 
 ### Mock
+`duck.mock` can generate **"mock data"**, for example:
 
-### Mock with validation function
+```JavaScript
+  duck.mock(String);         // a random String will be returned
+  duck.mock(Number);         // a random Number will be returned
  
-### Instance & bind 
+  duck.type('Person', {
+    name: String,
+    birthday: Date
+  });
+
+  duck.mock(duck.Person);     // a instance of Person will be return, it contains properties name and birthday.
+```
+
+### validation function
+
+We can defined our type like example **"Integer"**
+```JavaScript
+  duck.type('Integer', function() {
+    return duck(value).is(Number) &&
+      value % 1 === 0 &&
+      value >= -2147483648 && value <= 2147483647
+  }); 
+```
+
+`duck.validator` is a function more recommended when we define new type:
+```JavaScript
+  duck.validator(typeDefineFunction, mockHandler, errorHandler); 
+```
+**mockHandler** is a function which will be call when mock. for example: `duck.mock(duck.Integer)`.
+
+**errorHandler** is a function which will be call when `IncompatibleTypeError` be thrown, the function will determine the type error massage.
+
+### Instance & bind
+
+#### instance
+`instance` will be used as entry point of duck-type, for example:
+```JavaScript
+  var duck = require('../duck-type').instance();
+```
 
 #### exports with node module
+`bind` will export all of types which you defined to target object, it can be used as **export type**, for example:
+
+In module A,
+```JavaScript
+  //in module a, define your types
+  duck.type('Person', {...});
+  duck.type('Skill', {});
+  ...
+
+  //export something of current module
+  module.exports = .....;
+
+  duck.bind(module.exports);   // it will binding type of 'Person', 'Skill'... to current module
+```
+
+In module B, we need use typed defined in module A:
+```
+  var moduleA = require('a.js');
+  ...
+  duck(x).is(moduleA.Person);  // it can work;
+
+  ...
+
+  duck.type('Profile', {
+    Person: moduleA.Person,    // 'moduleA.Person' can also be reference in type definition.
+    ...
+  })
+ 
+```
