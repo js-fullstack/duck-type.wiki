@@ -1,6 +1,6 @@
 ### Content Table
 * [Preface](#preface)
-* [is, are](#is-are)
+* [is, are](#assert-is-are)
   * [is](#is)
   * [are](#are)
 * [Build-In type](build-In-type)
@@ -35,7 +35,7 @@
 * [Mute](#mute)
   * [mute(function)](#mutefunction)
   * [mute(true/false)](#mutetruefalse)
-* [Mock](#mock)
+* [Generate](#generate)
 * [validation function](#validation-function)
 * [Instance & bind](#Instance--bind)
   * [instance](#instance)
@@ -46,80 +46,99 @@
 
 Most concept of "duck-type" was introduced in ["Home"](https://github.com/js-fullstack/duck-type/wiki/Home) page. Reading ["Getting Started"](https://github.com/js-fullstack/duck-type/wiki/Getting-Started) might be a good beginning to know about the library. This document was intended to show the details about using "duck-type".
 
-Currently, "duck-type" worked on NodeJS and published as [**npm**](https://www.npmjs.com/package/duck-type) package or browser, which published as bower:
+Currently, duck-type can support both NodeJS and browser:
+
 ```Bash
    ## in node
    npm install duck-type
 ```
+
+and, use it in your code, like:
+
+```javascript
+  // in node 
+  var schema = require('../duck-type').create();
+```
+
 Or
+
 ```Bash
    ## in browser
    bower intall duck-type
 ```
 
 and, use it in your code, like:
-```javascript
-  // in node 
-  var duck = require('../duck-type').instance();
-```
-Or
+
 ```javascript
   // in browser, global variable  duckType
-  var duck = duckType.instance();
+  var schema = duckType.create();
 ```
-Or
-```javascript
-  // in browser, requirejs/amd  duckType
-  define(['./scripts/duck-type.js'],function(duckType) {
-     var duck = duckType.instance();
-  });
-```
-Here `duck` was just a variable, you can change it to any variable which you like, but we just use ***"duck"*** to reference it in following document. It is the entry point of our library. `x`,`y`,`z`... will be used as reference variable which need to be verify.
 
-### is, are
+It also support **"requirejs"**.
+
+Here `schema` was just a variable, you can change it to any variable which you like, but we just use ***"schema"*** to reference it in following document. It is the entry point of our library. `x`,`y`,`z`... will be used as reference variable which need to be verify.
+
+### assert, is, are
+
+#### assert
+
+```JavaScript
+  schema.assert(x);  // create a Duck object, which will be used to do judgement
+  schema(x);         // as same as schema.assert, also return Duck object, we will use this pattern in other examples. 
+```
+
 
 #### is
-`duck.is` is used to verify the type of single variable. Example:
+
+`Duck.is` is used to verify the type of single variable. Example:
 ```JavaScript
-  duck(x).is(Number);   // the statement will return true if x a is Number;
+  schema(x).is(Number);   // the statement will return true if x a is Number; 
 ```
-The "true" will be return if test passed. If test is not passed, the **"Error" will be thrown** in most situation except in ***"mute block"***, we will introduce "mute block" later.
+
+The "true" will be return if test passed. If test is not passed, the **"Error" will be thrown** in most situation except in ***"mute block"***, we will introduce "mute block" later, see [mute](#mute).
 
 #### are
-`duck.are` is used to verify multiple variables. Example:
+
+`Duck.are` is used to verify multiple variables. Example:
+
 ```JavaScript
   // the statement will return true if x a is Number and y is a String, and z is a Date ;
-  duck(x, y, z).are(Number, String, Date);   
+  schema(x, y, z).are(Number, String, Date);   
 ```
-The behavior of `duck.are` is as same as 'duck.is' 
+
 
 ### Build-In type
 
 The following Build-In was supported:
+
 ```JavaScript
-  duck(x).is(String);     // both 'hello' or new String('hello') can be passed
-  duck(x).is(Number);     // both 1, 1.1 or new Number(1) can be passed
-  duck(x).is(Boolean);    // both true, or new Boolean(true) can be passed
-  duck(x).is(Date);       // var d = new Date(), d can be passed
-  duck(x).is(Array);      // any array will be passed
-  duck(x).is(Object);     // any thing except "undefined" can be passed, include {}, new Object(), null,1,'hello',new Date(), even function(){}
-  duck(x).is(Function);   // any function can be passed.
-  duck(x).is(RegExp);     // both /^\.*$/ or new RegExp('^\.*$') can be passed
+  schema(x).is(String);     // both 'hello' or new String('hello') can be passed
+  schema(x).is(Number);     // both 1, 1.1 or new Number(1) can be passed
+  schema(x).is(Boolean);    // both true, or new Boolean(true) can be passed
+  schema(x).is(Date);       // var d = new Date(), d can be passed
+  schema(x).is(Array);      // any array will be passed
+  schema(x).is(Object);     // any thing except "undefined" can be passed, include {}, new Object(), null,1,'hello',new Date(), even function(){}
+  schema(x).is(Function);   // any function can be passed.
+  schema(x).is(RegExp);     // both /^\.*$/ or new RegExp('^\.*$') can be passed
 
 ```
 
 ### Null & undefined
 
 #### NULL
-`null` can be verified by `duck.NULL`. Example:
+
+`null` can be verified by `schema.NULL`. Example:
+
 ```JavaScript
-  duck(x).is(duck.NULL);
+  schema(x).is(schema.NULL);
 ```
 
 #### UNDEFINED
-`undefined` can be verified by `duck.UNDEFINED`. Example:
+
+`undefined` can be verified by `schema.UNDEFINED`. Example:
+
 ```JavaScript
-  duck(x).is(duck.UNDEFINED);
+  schema(x).is(schema.UNDEFINED);
 ```
 
 ### Class/Constructor & Prototype 
@@ -127,6 +146,7 @@ The following Build-In was supported:
 #### Constructor
 
 In JavaScript, a function can be "Constructor". Example:
+
 ```JavaScript
   function Person(name, age) {
     this.name = name || '';
@@ -137,19 +157,23 @@ In JavaScript, a function can be "Constructor". Example:
     ...
   }
 ```
+
 This can be supported in "duck-type". Example:
+
 ```JavaScript
-  duck(x).is(Person);   //Person is Constructor function
+  schema(x).is(Person);   //Person is Constructor function
 ```
+
 In fact, all of build-in type were implemented by Constructor function verify.
 
 #### Prototype
 
-"prototype" was also supported by "duck-type", see details in ***"Operator duck.asPrototype"***
+"prototype" was also supported by "duck-type", see details in [***"Operator schema.asPrototype"***](#asPrototype)
 
 #### Inherited
 
 Inherited in JavaScript could be like this:
+
 ```JavaScript
   function Person() { ... }           // constructor of "Person"
 
@@ -159,7 +183,9 @@ Inherited in JavaScript could be like this:
 
   var x = new Student();              // x is a instance of "Student" and "Person"
 ```
+
 It has been supported like:
+
 ```JavaScript
   duck(x).is(Student);     // it will be passed;
   duck(x).is(Person);      // it also will be passed;
@@ -171,6 +197,7 @@ It has been supported like:
 #### Validation function
 
 We can define a callback function as a validator. For example, we want make sure variable "x" should be positive number:
+
 ```JavaScript
   duck(x).is(function(value) {                     // the value of "x" will be passed to parameter "value" when validator function was called.
     return duck(value).is(Number) && value > 0;    // the "true/false" must be return in validator function
@@ -179,7 +206,8 @@ We can define a callback function as a validator. For example, we want make sure
 ***Comments***
 * value will be passed as target object which is waiting for verifying.
 * true/false should be return in validator function.
-* `duck.is` or `duck.are` can be used in validator function, it will return true if test passed, **BUT**, it will return false if test failure rather than thrown any 'Error', just like in **"mute block"**.
+* `Duck.is` or `Duck.are` can be used in validator function, it will return true if test passed, **BUT**, it will return false if test failure rather than thrown any 'Error', just like in **"mute block"**.
+* How can we distinguish **"Constructor function"** and **"validator call back function"**, **"Constructor function"** has **"name"**, **"validator call back function"** must be a anonymous function. Or you can define **"validator call back function"** by `schema.validator`, see ["validator"](#validator)
 
 ### Array
 
@@ -188,7 +216,7 @@ We can define a callback function as a validator. For example, we want make sure
 #### Pattern one
 
 ```JavaScript
-  duck(x).is([]);     // it is as same as duck(x).is(Array);
+  schema(x).is([]);     // it is as same as schema(x).is(Array);
 ```
 
 The test will be passed, if x is an instance of Array, don't care whether length of the array or type of each element in the array.
@@ -196,7 +224,7 @@ The test will be passed, if x is an instance of Array, don't care whether length
 #### Pattern two
 
 ```JavaScirpt
-  duck(x).is([Number]);  // any type define which we mentioned above can put into here, like duck(x).is(String)
+  schema(x).is([Number]);  // any type define which we mentioned above can put into here, like schema(x).is(String)
 ```
 
 This is equivalent of Array definition in 'Java'. The test will be passed if x is an instance of Array, **and** each element of the array must be a Number (empty will also be passed).
@@ -204,17 +232,21 @@ This is equivalent of Array definition in 'Java'. The test will be passed if x i
 #### Pattern three
 
 ```JavaScript
-  duck(x).is([String, Number, Date]);
+  schema(x).is([String, Number, Date]);
 ```
 
 The test will be passed if "x" is an instance of Array, and the length of the array must great or equals 3, the type of the first element must be a String, the second must be a Number, the third must be a Date.
+
+```JavaScript
+  schema(x).is([[String,Number]]); // it also support 'nest' array
+``` 
  
 ### Object
 
 #### Basic
 "duck-type" support Object in **a natural way**, Example:
 ```JavaScript
-  duck(x).is({
+  schema(x).is({
     name: String,
     birthday: Date,
     address: String,
@@ -224,6 +256,7 @@ The test will be passed if "x" is an instance of Array, and the length of the ar
 See, It's easy to understand, we needn't to design additional grammar. 
 
 **Note:** The test will passed only if the properties declared here must be matched exactly, Including name of properties and type of them. **But**, it doesn't matter if x has others properties of method which not be declared here.
+
 ```JavaScirpt
 var x = {                       // it can be passed duck type test
   name:'foo',
@@ -248,7 +281,7 @@ That is so-call **"duck type test"**.
 Complicated Object Structure was supported, for example:
 
 ```JavaScript
-  duck(x).is({
+  schema(x).is({
     name: {                     // property "name" is a "Nest Object" declaration.
       first: String,
       last: String
@@ -265,76 +298,87 @@ Complicated Object Structure was supported, for example:
 
 #### Inline validation
 
-All of examples above, `duck(x).is(...)` validate type/structure of x directly, we call them **"Inline validation"**.
+All of examples above, `schema(x).is(...)` validate type/structure of x directly, we call them **"Inline validation"**.
 
 #### Type define
 
 Relative to **"Inline validation"**, we also can **"Predefine Type"**, then reuse them when verifying. 
 
-`duck.type` is used to define a new **"type"**. Example:
+`schema.type` is used to define a new **"type"**. Example:
+
 ```JavaScript
-  duck.type('Person', {
+  schema.type('Person', {
     name: String,
     age: Number,
     birthday: Date,
     sayHello: Function
   })
 ```
+
 Here, we defined a "duck type" named "Person", and an object can be seen as a "Person" is it has properties "name", "age", "birthday", and types of them must be "String", "Number", "Date", and it also must have method named "sayHello"   
 
-After type define, we can reference it by **"duck.XXX"**, "XXX" was name of type, for example continue above:
+After type define, we can reference it by **"schema.XXX"**, "XXX" was name of type, for example continue above:
+
 ```JavaScript
-  duck(x).is(duck.Person);
+  schema(x).is(schema.Person);
 ```
 
 There is a **convention** when naming type in "duck-type", the name of type must be a legal variable in JavaScript, and first character must be a **capital letter**
 
 **"Validator function"** can also be defined as a "Type"
+
 ```JavaScript
-  duck.type('Integer', function() {
-    return duck(value).is(Number) &&
+  schema.type('Integer', function() {
+    return schema(value).is(Number) &&
       value % 1 === 0 &&
       value >= -2147483648 && value <= 2147483647
   }); 
 ```
+
 Know, we can use it like:
 
 ```JavaScript
-  duck(x).is(duck.Integer);
+  schema(x).is(schema.Integer);
 ```
 
 #### Alias
 
-Alias was also supported by `duck.type`
+Alias was also supported by `schema.type`
+
 ```JavaScript
-  duck.type('Double',Number);
+  schema.type('Double',Number);
 ```
 Here, "Double" was alias of Number. 
 
 #### Reuse Definition
-"Type" which already defined can be used when we define new "type", for example, if ***"duck.Ineger"*** have been defined already (see example above):
+
+"Type" which already defined can be used when we define new "type", for example, if `schema.Integer` have been defined already (see example above):
+
 ```JavaScript
-  duck.type('Person',{
-    id: duck.Integer,     // here, we reuse Integer which we have defined before
+  schema.type('Person',{
+    id: schema.Integer,     // here, we reuse Integer which we have defined before
     name: String
     ...
   });
 ```
 
 For another example, "Skill" was a type:
+
 ```JavaScript
-  duck.type('Skill',{
+  schema.type('Skill',{
     name: String,
-    level: duck.Integer    // here, we reuse Integer which we have defined before
+    level: schema.Integer    // here, we reuse Integer which we have defined before
   });
 ```
+
 Then, we can reuse definition of "Skill" like:
+
 ```JavaScript
-  duck.type('Person',{
-    id: duck.Integer,      // here, we reuse Integer which we have defined before
+  schema.type('Person',{
+    id: schema.Integer,      // here, we reuse Integer which we have defined before
     name: String
     ...
-    skills:[duck.Skill]    // here, we reuse Skill which we have defined before
+    skills:[schema.Skill]    // here, we reuse Skill which we have defined before
   });
 ```
 
@@ -343,8 +387,9 @@ Base on this, we can build up reusable "Type" in our program.
 #### Partially
 
 In some scenario, we have defined a "Big" type already, for example:
+
 ```JavaScript
-  duck.type('Person',{
+  schema.type('Person',{
     name: {                     // property "name" is a "Nest Object" declaration.
       first: String,
       last: String
@@ -358,17 +403,20 @@ In some scenario, we have defined a "Big" type already, for example:
 ```
 
 But what we deal with in current program is just a part of "Person", for example, name of "Person":
+
 ```JavaScript
-  duck(x).is(duck.Person.name)   // thus, "first: String" and "last: String" are required properties of x. 
+  schema(x).is(schema.Person.name)   // thus, "first: String" and "last: String" are required properties of x. 
 ```
+
 We call verification like this **"Partially"**. It is useful when we deal with "Type" which defined by other team.
 
 We can define new "Type" even base on **"Partially"**, for example:
+
 ```JavaScript
-  duck.type('Contact',{
-    id: duck.Ineger,               // here, we reuse Integer which we have defined before
-    userName: duck.Person.name,    // here, we partially reuse Person, property name 
-    mail: duck.Person.email        // here, we partially reuse Person, property email
+  schema.type('Contact',{
+    id: schema.Ineger,               // here, we reuse Integer which we have defined before
+    userName: schema.Person.name,    // here, we partially reuse Person, property name 
+    mail: schema.Person.email        // here, we partially reuse Person, property email
   });
 ```
 
@@ -376,15 +424,15 @@ We can define new "Type" even base on **"Partially"**, for example:
 
 #### and
 
-We can use `duck.and` to verify an object is compatible with multiple type definition at same time, just like we have done with **"Interface"** in Java. For example :
+We can use `schema.and` to verify an object is compatible with multiple type definition at same time, just like we have done with **"Interface"** in Java. For example :
 
 ```JavaScript
-  duck.type('Foo', {
+  schema.type('Foo', {
     name: String,
     birthday: Date
   });
 
-  duck.type('Savable', {
+  schema.type('Savable', {
     save: Function
   })
 
@@ -394,57 +442,67 @@ We can use `duck.and` to verify an object is compatible with multiple type defin
     save: function() {...}
   }
 
-  duck(person).is(duck.and(duck.Foo, duck.Savable));  // it will be passed. 
+  schema(person).is(schema.and(schema.Foo, schema.Savable));  // it will be passed. 
 ```
 
 #### or
 
-Sometimes, the parameters can be be an object with different type, many examples like this can be seen in **"JQuery"**. duck-type support `duck.or` for this case.
+Sometimes, the parameters can be be an object with different type, many examples like this can be seen in **"JQuery"**. duck-type support `schema.or` for this case.
 
 ```JavaScript
-  duck.type('Config', {
+  schema.type('Config', {
      ....
   });
 
-  duck(x).is(duck.or(String, duck.Config));    // it will be passed, if x is either a String or a Config object  
+  schema(x).is(schema.or(String, schema.Config));    // it will be passed, if x is either a String or a Config object  
 ```
 
 #### optional
 
-`duck.optional` means it can be undefined, but if it has value, it must be a some type, for example:
+`schema.optional` means it can be undefined, but if it has value, it must be a some type, for example:
 
 ```JavaScript
-  duck.type('Person', {
+  schema.type('Person', {
     name: String,
-    birthday: duck.optional(Date)    // the property 'birthday' is optional, it can be undefined or an instance of Date 
+    birthday: schema.optional(Date)    // the property 'birthday' is optional, it can be undefined or an instance of Date 
   })
 ```
 
 #### nullable
 
-Like `duck.optional` above, nullable means value can be null or some type:
+Like `schema.optional` above, nullable means value can be null or some type:
 
 ```JavaScript
-    
+  schema(x).is(schema.nullable(String));  // it can be passed if x is a String, or null. 
 ```
-```JavaScript
-  duck(x).is(duck.nullable(String));  // it can be passed if x is a String, or null. 
-```
+**Note:** `nullable` should be used unusual in JavaScript, `optional` should be seen often. 
 
 #### parameterize
 
 The type definition can include parameter, for example:
 
 ```JavaScript
-  duck.type('VARCHAR', function(value, length) {              // here, 'VARCHAR' was defined
-    return duck(value).is(String) && value.lenght <= lenght;
-  });
+  schema.type('VARCHAR', schema.parameterize(function(value, length) {              // here, 'VARCHAR' was defined
+    return schema(value).is(String) && value.lenght <= lenght;
+  }));
 
   duck(x).is(VARCHAR(20))                                     // the value '20' will be passed to validation function as agument 'lenght', and 'x' will be pass to validation function as argument value.
 ```
 
+In other example, `NUMBER` could be defined with min and max value. 
+
+```JavaScript
+  schema.type('NUMBER', schema.parameterize(function(value, min, max) {              // here, 'VARCHAR' was defined
+    return duck(value).is(String) && value <= max && value >= min;
+  }));
+
+  schema(x).is(VARCHAR(20))                                     // the value '20' will be passed to validation function as argument 'length', and 'x' will be pass to validation function as argument value.
+```
+
 #### asPrototype
+
 Sometimes, the object was create from a prototype object, like:
+
 ```JavaScript
   var Person = {                     // here, "Person" is prototype object
     name : '',
@@ -454,18 +512,21 @@ Sometimes, the object was create from a prototype object, like:
   var x = Object.create(Person);    // here, "x" is created by prototype "Person"
 ```
 
-`duck.asPrototype` was designed as to verify prototype. Example:
+`schema.asPrototype` was designed as to verify prototype. Example:
+
 ```JavaScript
-  duck(x).is(duck.asPrototype(Person));
+  schema(x).is(schema.asPrototype(Person));
 ``` 
 
 ### Mute
-`duck.is` or `duck.are` will throw `IncompatibleTypeError` if duck type test failed. It also can be return false, if we use **"mute function"** or **"mute true/false"**
+
+`schema.is` or `schema.are` will throw `IncompatibleTypeError` if duck type test failed. It also can be return false, if we use **"mute function"** or **"mute true/false"**
 
 #### mute(function)
+
 ```JavaScript
-  duck.mute(function() {      // this is mute function, or so-called mute block
-    if(duck(x).is(String)) {  // it will return false, rather than throw `IncompatibleTypeError`
+  schema.mute(function() {      // this is mute function, or so-called mute block
+    if(schema(x).is(String)) {  // it will return false, rather than throw `IncompatibleTypeError`
       //do something
     } else {
       ...
@@ -474,89 +535,97 @@ Sometimes, the object was create from a prototype object, like:
 ```
 #### mute(true/false)
 
-`mute(true) or mute(false)` can also be used, some result with **"mute block"**
+`schema(true) or schema(false)` can also be used, some result with **"mute block"**
 ```JavaScript
-  duck.mute(true);
+  schema.mute(true);
   try {
-    if(duck(x).is(String)) {  // it will return false, rather than throw `IncompatibleTypeError`
+    if(schema(x).is(String)) {  // it will return false, rather than throw `IncompatibleTypeError`
       //do something
     } else {
       ...
     };   
   } finally {
-    duck.mute(false);        // put them in try/finally block is recommended.
+    schema.mute(false);        // put them in try/finally block is recommended.
   }
   ...
 
 ```
 
 ### Mock
-`duck.mock` can generate **"mock data"**, for example:
+`schema.mock` can generate **"mock data"**, for example:
 
 ```JavaScript
-  duck.mock(String);         // a random String will be returned
-  duck.mock(Number);         // a random Number will be returned
+  schema.mock(String);         // a random String will be returned
+  schema.mock(Number);         // a random Number will be returned
  
-  duck.type('Person', {
+  schema.type('Person', {
     name: String,
     birthday: Date
   });
 
-  duck.mock(duck.Person);     // a instance of Person will be return, it contains properties name and birthday.
+  schema.mock(schema.Person);     // a instance of Person will be return, it contains properties name and birthday.
 ```
 
 ### validation function
 
 We can defined our type like example **"Integer"**
+
 ```JavaScript
-  duck.type('Integer', function() {
-    return duck(value).is(Number) &&
+  schema.type('Integer', function() {
+    return schema(value).is(Number) &&
       value % 1 === 0 &&
       value >= -2147483648 && value <= 2147483647
   }); 
 ```
 
-`duck.validator` is a function more recommended when we define new type:
+`schema.validator` is a function more recommended when we define new type:
+
 ```JavaScript
-  duck.validator(typeDefineFunction, mockHandler, errorHandler); 
+  schema.validator(typeDefineFunction, mockHandler, errorHandler); 
 ```
-**mockHandler** is a function which will be call when mock. for example: `duck.mock(duck.Integer)`.
+
+**mockHandler** is a function which will be call when mock. for example: `schema.mock(schema.Integer)`.
 
 **errorHandler** is a function which will be call when `IncompatibleTypeError` be thrown, the function will determine the type error massage.
 
 ### Instance & bind
 
 #### instance
+
 `instance` will be used as entry point of duck-type, for example:
+
 ```JavaScript
-  var duck = require('../duck-type').instance();
+  var schema = require('../duck-type').instance();
 ```
 
 #### exports with node module
+
 `bind` will export all of types which you defined to target object, it can be used as **export type**, for example:
+
+`bind` is **unstable API**, it is are likely to changed in future.
 
 In module A,
 ```JavaScript
   //in module a, define your types
-  duck.type('Person', {...});
-  duck.type('Skill', {});
+  schema.type('Person', {...});
+  schema.type('Skill', {});
   ...
 
   //export something of current module
   module.exports = .....;
 
-  duck.bind(module.exports);   // it will binding type of 'Person', 'Skill'... to current module
+  schema.bind(module.exports);   // it will binding type of 'Person', 'Skill'... to current module
 ```
 
 In module B, we need use typed defined in module A:
 ```
   var moduleA = require('a.js');
   ...
-  duck(x).is(moduleA.Person);  // it can work;
+  schema(x).is(moduleA.Person);  // it can work;
 
   ...
 
-  duck.type('Profile', {
+  schema.type('Profile', {
     Person: moduleA.Person,    // 'moduleA.Person' can also be reference in type definition.
     ...
   })
