@@ -1,243 +1,110 @@
-Currently, duck-type can support both NodeJS and browser:
-```Bash
-   ## in node
-   npm install duck-type
-```
-Or
-```Bash
-   ## in browser
-   bower intall duck-type
-```
+Welcome to JavaScript library "duck-type", a **schema** and **validate** library, which provide a natural way to define and validate your data structure in JavaScript. 
 
-and, use it in your code, like:
-```javascript
-  // in node 
-  var duck = require('../duck-type').instance();
-```
-Or
-```javascript
-  // in browser, global variable  duckType
-  var duck = duckType.instance();
-```
-Or
-```javascript
-  // in browser, requirejs/amd  duckType
-  define(['./scripts/duck-type.js'],function(duckType) {
-     var duck = duckType.instance();
-  });
-```
-### Validation: 
+Why is **"duck type"**, or what is so-called **"duck typing"**? The name of the library came from [wikipedia](https://en.wikipedia.org/wiki/Duck_typing).
 
-Let us get start with validation:
+>The name of the concept refers to the **duck test**, attributed to James Whitcomb Riley, which may be phrased as follows:    
+    **_When I see a bird that walks like a duck and swims like a duck and quacks like a duck, I call that bird a duck._**        
+In duck typing, a programmer is only concerned with ensuring that objects behave as demanded of them in a given context, rather than ensuring that they are of a specific class.
 
-#### Example 1
-Suppose we have to implement a function:
+In Java world, duck typing was supported by interface, in JavaScript, duck typing was more nature. We needn't predefine **Class or Date Structure** before we use it. "Object" is enough. Relative to Java, JavaScript is more easy to build up program. That is also one reason of why I like JavaScript.
+
+But when program was growing up bigger and bigger, or I have to teamwork with other peoples, I found I began to miss **Type/Class/Schema** more and more.
+
+For example, when I try to reuse a function, but I don't know what parameter should pass to the function unless I have read full of the code. I mean,
+
 ```JavaScript
-  function foo(param1) {
+  function foo(config, in) {
     ...
-  }
-``` 
-and we want to make sure that 'param1' should be a String, we can verify the type of 'param1' like this:
-```JavaScript
-  function foo(param1) {
-    duck(param1).is(String);
+    // How could u know what are "config" and "in"?
+    // Especially more than 300 lines code but a few comments write here.
     ...
   }
 ```
-We also can verify many parameters at once, like:
-```JavaScript
-    duck(param1, param2).are(String, Number);	
-```
 
-#### Example 2
+This could not be a problem in Java.
 
-How about complex object like:
-```JavaScript
-  {
-    name:'hello', 
-    age: 12345
-  };
-```
-We can verify it like:
-```
-  duck(param1).is({
-    name:String, 
-    age:Number
-  });
-```
-Note, the following object can also be passed, which means, relative to definition, the properties can be 'more', but can not be 'less':
-```JavaScript
-  duck({             //also can be passed, means the object is compatible with  the type
-    name:'hello', 
-    age: 12345, 
-    something:'foo'}
-  ).is({
-    name:String, 
-    age:Number
-  }); 
-```
-#### Example 3
-
-We can verify the more complicated object like this:
-```JavaScript
-  duck(param1).is({
-    name : {
-      first:String, 
-      last:String
-    },
-    age: Number,
-    sayHello: Function
-    });
-```	
-Here :
-
-  'sayHello': Function means target object which to verified must have a method named 'sayHello'.
-  
-  'name', is a nest object.
-
-#### Example 4
-
-For array, duck-type can support different pattern:
-```JavaScript
-  duck(x).is([]); //means x must be a array, it eaual to is(Array)
-	
-  duck(X).is([Number]); //means x must be a array, and each element of the array must be a Number
-	
-  duck(X).is([Number,String,Date]); 
-  //means x must be a array, and the first element  must be a Number, the second element must be a String....
-```
-Of cause, we can combine definition of array and object, like;
-```JavaScript
-  duck(param1).is({
-    title: String,
-    description: String,
-      resourceDemands: [{
-        resourceTypeId: Number,
-        year: Number,
-        month: Number,
-        quantity: Number
-    }]
-  })
-```
-
-### Define our data structure, so-called duck type:
-
-Don't stop with verify. Declare the data structure and re-use them might be a better choice.
-
-#### Example 5
-
-How to define type? Just do it like:
-```JavaScript
-  duck.type('ResourceDemand',{	//now, we defined a type ResourceDemand
-    resourceTypeId: Number,
-    year: Number,
-    month: Number,
-    quantity: Number
-  });
-```
-
-And how to use it? It is easy.
-```JavaScript
-	duck(param1).is(duck.ResourceDemand);
-```
-#### Example 6
-
-We can define some basic type, even like java.lang.Integer
-```JavaScript
-	duck.type('Integer',function(value){
-		return duck(value).is(Number) && value % 1 === 0 && value >= -2147483648 && value <= 2147483647;
-	});
-```
-Here, by define the validate function we can decided what is 'Integer' in our program.
-
-#### Example 7
-
-We can defined new type by leverage data structure which have already defined, I mean:
-```JavaScript
-  duck.type('Proposal',{
-    id: duck.Integer
-    title: String,
-    description: String,
-    resourceDemands: [duck.ResourceDemand]
-});	
-```
-
-### Other interesting features:
-
-#### Example 8
-
-##### Mock data. 
-
-Type define first is encouraged, it is practice of 'Convention First'. And if your have defined a type already. 'mock' is another benefit provided by duck-type.
-
-```JavaScript
-  duck.mock(duck.Proposal);  //it will return an object, which must compatible with type Proposal.
-```
-I mean, 
-```javascript	
-  {
-    id: 112,
-    title: 'sdfasf adsf',
-    description: 'sdfsdf sdf 234s sd',
-    resourceDemands: [{
-      resourceTypeId: 123,
-      year: 2343,
-      month: 234,
-      quantity: 444
-    }]
+```Java
+  void function foo(Config config, InputStream in) {
+    ...
+    // We can know what is "config", and what is "in" clearly, 
+    // even before reading any code of implements, 
+    // because there were Class declared before each of parameters.
+    ...  
   }
 ```
-The object like above might be return, of cause, most of value will be changed randomly.
 
-#### Example 9
-
-##### Optional property
-
-The type can define optional property for an object by using function duck.optional.
+Another Example:
+The function named 'foo' have worked correctly for long time, but  recently, it dose not work **sometimes**, more strange is 'Unit Test' was passed. What happened? Who changed code? 
 
 ```JavaScript
-  duck.type('Profile', {
-    name: String,
-    skill: duck.optional([String])
-  });
+  function foo(config, in) {
+    ...
+    // We have to debug the code line by line, if error stack was hard to understand. 
+    ...
+  }
 ```
-Here, 'name' is mandatory property and the value of it must be a String, 'skill' is a **optional property**, it can be undefined, BUT, if it has value, the value must be a array and which elements must be a String.
 
-#### Example 10
+One of possible root cause was that parameters was changed by some of callers. But what if there are hundreds call on the function? Maybe, at last,  we found the error was imported by a **refactor** a week ago, we have removed a property of parameter "config" at that time.
 
-##### Operator: And, Or
+"Build up easily, but maintain hardly" is impression of JavaScript for many peoples. Many errors were occured just because we are dealing with unexpected arguments.  
 
-Dynamic data type of arguments is common in JavaScript. which means we need operator 'Or',
+The languages like Java/C/C++ are better to solve the issues like above. Compiler protect us to avoid many error by **Type/Class Predefine**. but we also pay lot of cost for it meanwhile. We have to predefine everything, even we only use an object internally or temporarily.
+
+We are not intend to talk about which language is better. The only thing we want to do is try to avoid the drawback cause by missing type define in JavaScript.
+
+duck-type is JavaScript library, it try to **alleviate** the pain like above by importing "Type Checking" into JavaScript, exactly to say ["Duck Typing Test"](https://en.wikipedia.org/wiki/Duck_typing). In fact, the library is one implementation of ["Interface Pattern"](http://).
+
+Let's take a example:
+
+Suppose, we have predefined type "Config" and "InputStream" already.
 
 ```JavaScript
-  Duck.type('Config',{   //here is definition of type 'Config'
-    id: Number,
-    layout: [String]
+  duck.type('Config', {         // here, we define a type named 'Config'
+    size: Number,              // the object must have the property named size, and the value of it must be a number
+    buffered: Boolean,         // ...  
+    outputFilePath: String     // ...
   });
-  Duck(x).is(duck.or(String, duck.Config));
 ```
-Here, the value of parameter 'x' can be a String, or can be a complex config object.
-
-#### Example 11
-
-##### Implement Interfaces
-
-In Java world, we often need make sure a Object must implement Interface A, Interface B... Similarly, operator 'And' can used for this purpose in JavaScript.
 
 ```JavaScript
-  Duck.type('Config',{ //here is definition of type 'Config'
-    orderBy:[String]
-    layout: [String]
+  duck.type('InputStream', {         // here, we define a type named 'InputStream'
+    read: Function                  // the object must have the method named read
   });
-
- Duck.type('Query',{ //here is definition of type 'Query'
-    table: String,
-    id: Number
-  });
-
- Duck(x).is(duck.and(duck.Config, duck.Query)); 
 ```
-Here, we want to make sure the value of 'x' must implement type 'Config', and type 'Query', that means in duck typing world, x can used as a 'Config' object, and also can be used as 'Query' object at same time. 
 
-------------------
-Now, It might be time to know details about the library. Please see [**"User Guide"**](https://github.com/js-fullstack/duck-type/wiki/User-Guide)
+Then, we can use it at anywhere like this:
+
+```JavaScript
+  function foo(config, in) {
+    duck(config, in).are(duck.Config, duck.InputStream);   // put this always first line after function declaration.
+    ...
+  }
+```
+
+Now, whenever we open the code, we can know what is exactly the parameter "Config" and "In". And the special Error will be thrown if illegal arguments was passed in. 
+
+There are some questions about this library often be asked:
+
+* **Why don't write validation code at begin of the code?**
+
+    Yes, 'duck-type' can do part of work of validation. But there are two reasons to use duck-type rather than just to write validation code:
+
+    * Type define can be more semantic, and the way is more simple and more unified.
+
+    * Type define can be reuse, even when define new type.
+
+* **Could "duck-type" avoid all of "Type Error", just like language Java/C/C++ ?**
+
+    No, it couldn't do that without compiler :) 
+
+    It only can throw Error at run-time. And even so, it is still better than nothing to do. At least, it can quick failure when the input parameter or result of some function call is not match what you predict, rather than transmit the error continue. Thinking about this, how many times, we found the root cause was hide in deep stack, just because the property of "xxx" was undefined, Or String "123" was passed when we expected a Number 123.
+
+* **Do we need define everything before used ? Just like what we have done in the Java?**
+
+    No, absolutely not. It will be boring and tedious if you do this. 
+
+    Just use it at coarse-grained interface. For example: Facade Interface, published API. Published Type as part of your API was make your program more readable. 
+
+    Or used it somewhere you have teamwork with others. Defensive programming is necessary at this time, 
+
+Fine. that is all. Please see ["Getting Started"](https://github.com/js-fullstack/duck-type/wiki/Getting-Started) if you still have interesting of the library: duck-type.
