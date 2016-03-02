@@ -1,6 +1,6 @@
-Welcome to JavaScript library "duck-type", which provide a natural way to define and validate your data structure in JavaScript. 
+Welcome to JavaScript library "duck-type", a **schema** and **validate** library, which provide a natural way to define and validate your data structure in JavaScript. 
 
-What is "**duck type**", or what is so-called "**duck typing**"? The description of the term was shown as below which referenced from [wikipedia](https://en.wikipedia.org/wiki/Duck_typing).
+Why is **"duck type"**, or what is so-called **"duck typing"**? The name of the library came from [wikipedia](https://en.wikipedia.org/wiki/Duck_typing).
 
 >The name of the concept refers to the **duck test**, attributed to James Whitcomb Riley, which may be phrased as follows:    
     **_When I see a bird that walks like a duck and swims like a duck and quacks like a duck, I call that bird a duck._**        
@@ -8,7 +8,7 @@ In duck typing, a programmer is only concerned with ensuring that objects behave
 
 In Java world, duck typing was supported by interface, in JavaScript, duck typing was more nature. We needn't predefine **Class or Date Structure** before we use it. "Object" is enough. Relative to Java, JavaScript is more easy to build up program. That is also one reason of why I like JavaScript.
 
-But when program was growing up bigger and bigger, or I have to teamwork with other peoples, I found I began to miss **Type/Class** more and more.
+But when program was growing up bigger and bigger, or I have to teamwork with other peoples, I found I began to miss **Type/Class/Schema** more and more.
 
 For example, when I try to reuse a function, but I don't know what parameter should pass to the function unless I have read full of the code. I mean,
 
@@ -20,7 +20,9 @@ For example, when I try to reuse a function, but I don't know what parameter sho
     ...
   }
 ```
+
 This could not be a problem in Java.
+
 ```Java
   void function foo(Config config, InputStream in) {
     ...
@@ -33,6 +35,7 @@ This could not be a problem in Java.
 
 Another Example:
 The function named 'foo' have worked correctly for long time, but  recently, it dose not work **sometimes**, more strange is 'Unit Test' was passed. What happened? Who changed code? 
+
 ```JavaScript
   function foo(config, in) {
     ...
@@ -40,6 +43,7 @@ The function named 'foo' have worked correctly for long time, but  recently, it 
     ...
   }
 ```
+
 One of possible root cause was that parameters was changed by some of callers. But what if there are hundreds call on the function? Maybe, at last,  we found the error was imported by a **refactor** a week ago, we have removed a property of parameter "config" at that time.
 
 "Build up easily, but maintain hardly" is impression of JavaScript for many peoples. Many errors were occured just because we are dealing with unexpected arguments.  
@@ -53,6 +57,7 @@ duck-type is JavaScript library, it try to **alleviate** the pain like above by 
 Let's take a example:
 
 Suppose, we have predefined type "Config" and "InputStream" already.
+
 ```JavaScript
   duck.type('Config', {         // here, we define a type named 'Config'
     size: Number,              // the object must have the property named size, and the value of it must be a number
@@ -68,12 +73,14 @@ Suppose, we have predefined type "Config" and "InputStream" already.
 ```
 
 Then, we can use it at anywhere like this:
+
 ```JavaScript
   function foo(config, in) {
     duck(config, in).are(duck.Config, duck.InputStream);   // put this always first line after function declaration.
     ...
   }
 ```
+
 Now, whenever we open the code, we can know what is exactly the parameter "Config" and "In". And the special Error will be thrown if illegal arguments was passed in. 
 
 There are some questions about this library often be asked:
@@ -86,11 +93,11 @@ There are some questions about this library often be asked:
 
     * Type define can be reuse, even when define new type.
 
-* **But "duck-type" still could not avoid "Type Error" like language Java/C/C++.**
+* **Could "duck-type" avoid all of "Type Error", just like language Java/C/C++ ?**
 
-    Yes, it couldn't without compiler :) 
+    No, it couldn't do that without compiler :) 
 
-    It only can throw Error at run-time. And even so, it is still better than nothing to do. Thinking about this, how many times, we found the root cause was just because the property of "xxx" was undefined, Or String "123" was passed when we expected a Number 123.
+    It only can throw Error at run-time. And even so, it is still better than nothing to do. At least, it can quick failure when the input parameter or result of some function call is not match what you predict, rather than transmit the error continue. Thinking about this, how many times, we found the root cause was hide in deep stack, just because the property of "xxx" was undefined, Or String "123" was passed when we expected a Number 123.
 
 * **Do we need define everything before used ? Just like what we have done in the Java?**
 
