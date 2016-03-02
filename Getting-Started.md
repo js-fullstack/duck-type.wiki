@@ -1,110 +1,255 @@
-Welcome to JavaScript library "duck-type", a **schema** and **validate** library, which provide a natural way to define and validate your data structure in JavaScript. 
+# duck-type
 
-Why is **"duck type"**, or what is so-called **"duck typing"**? The name of the library came from [wikipedia](https://en.wikipedia.org/wiki/Duck_typing).
+Duck type is a schema and validator JavaScript library, which provide a **natural way** to define schema and validate your data structure in JavaScript. The purpose of this library is try to help you to build up 'Complicated But Robust JavaScript Program', especially when you have to teamwork with other peoples, or developing your code based on unstable API.
 
->The name of the concept refers to the **duck test**, attributed to James Whitcomb Riley, which may be phrased as follows:    
-    **_When I see a bird that walks like a duck and swims like a duck and quacks like a duck, I call that bird a duck._**        
-In duck typing, a programmer is only concerned with ensuring that objects behave as demanded of them in a given context, rather than ensuring that they are of a specific class.
+## Getting Started 
 
-In Java world, duck typing was supported by interface, in JavaScript, duck typing was more nature. We needn't predefine **Class or Date Structure** before we use it. "Object" is enough. Relative to Java, JavaScript is more easy to build up program. That is also one reason of why I like JavaScript.
+Currently, duck-type can support both NodeJS and browser:
 
-But when program was growing up bigger and bigger, or I have to teamwork with other peoples, I found I began to miss **Type/Class/Schema** more and more.
-
-For example, when I try to reuse a function, but I don't know what parameter should pass to the function unless I have read full of the code. I mean,
-
-```JavaScript
-  function foo(config, in) {
-    ...
-    // How could u know what are "config" and "in"?
-    // Especially more than 300 lines code but a few comments write here.
-    ...
-  }
+```Bash
+   ## in node
+   npm install duck-type
 ```
 
-This could not be a problem in Java.
+and, use it in your code, like:
 
-```Java
-  void function foo(Config config, InputStream in) {
-    ...
-    // We can know what is "config", and what is "in" clearly, 
-    // even before reading any code of implements, 
-    // because there were Class declared before each of parameters.
-    ...  
-  }
+```javascript
+  // in node 
+  var schema = require('../duck-type').create();
 ```
 
-Another Example:
-The function named 'foo' have worked correctly for long time, but  recently, it dose not work **sometimes**, more strange is 'Unit Test' was passed. What happened? Who changed code? 
+Or
 
-```JavaScript
-  function foo(config, in) {
-    ...
-    // We have to debug the code line by line, if error stack was hard to understand. 
-    ...
-  }
+```Bash
+   ## in browser
+   bower intall duck-type
 ```
 
-One of possible root cause was that parameters was changed by some of callers. But what if there are hundreds call on the function? Maybe, at last,  we found the error was imported by a **refactor** a week ago, we have removed a property of parameter "config" at that time.
+and, use it in your code, like:
 
-"Build up easily, but maintain hardly" is impression of JavaScript for many peoples. Many errors were occured just because we are dealing with unexpected arguments.  
+```javascript
+  // in browser, global variable  duckType
+  var schema = duckType.create();
+```
 
-The languages like Java/C/C++ are better to solve the issues like above. Compiler protect us to avoid many error by **Type/Class Predefine**. but we also pay lot of cost for it meanwhile. We have to predefine everything, even we only use an object internally or temporarily.
+It also support **"requirejs"**.
 
-We are not intend to talk about which language is better. The only thing we want to do is try to avoid the drawback cause by missing type define in JavaScript.
+### Validation: 
 
-duck-type is JavaScript library, it try to **alleviate** the pain like above by importing "Type Checking" into JavaScript, exactly to say ["Duck Typing Test"](https://en.wikipedia.org/wiki/Duck_typing). In fact, the library is one implementation of ["Interface Pattern"](http://).
+Let us get start with validation:
 
-Let's take a example:
-
-Suppose, we have predefined type "Config" and "InputStream" already.
+#### Example 1
 
 ```JavaScript
-  duck.type('Config', {         // here, we define a type named 'Config'
-    size: Number,              // the object must have the property named size, and the value of it must be a number
-    buffered: Boolean,         // ...  
-    outputFilePath: String     // ...
+    schema.assert(1).is(String);   //throw Error
+    schema.assert('1').is(String); //passed, return true
+```
+
+We also can verify many parameters at once, like:
+
+```JavaScript
+    schema.assert(x, y).are(String, Number);	
+```
+
+#### Example 2
+
+We can verify complex object by schema like:
+
+```
+  schema.assert(x).is({
+    name:String, 
+    age:Number
   });
 ```
 
+#### Example 3
+
+Even support **"nest"** schema like this:
+
 ```JavaScript
-  duck.type('InputStream', {         // here, we define a type named 'InputStream'
-    read: Function                  // the object must have the method named read
+  schema.assert(x).is({
+    name : {
+      first:String, 
+      last:String
+    },
+    age: Number,
+    sayHello: Function
+    });
+```
+
+
+Here :
+
+  'sayHello': **Function** means target object which to verified must have a method named 'sayHello'.
+  
+  'name', is a nest schema.
+  
+
+#### Example 4
+
+For array, duck-type can support different pattern:
+
+
+```JavaScript
+  schema.assert(x).is([]);        // x must be a array, element can by any type
+	
+  schema.assert(X).is([Number]);  //x must be a array, element must be a Number
+	
+  schema.assert(X).is([Number, String, Date]);
+   /* 
+    means x must be a array, 
+    and the first element  must be a Number, 
+    the second element must be a String....
+    */
+```
+
+Of cause, we can combine definition of array and object, like;
+
+```JavaScript
+  schema.assert(x).is({
+    title: String,
+    description: String,
+      resourceDemands: [{
+        resourceTypeId: Number,
+        year: Number,
+        month: Number,
+        quantity: Number
+    }]
+  })
+```
+
+### Define schema:
+
+Save schema as **"type"** to re-use them.
+
+#### Example 5
+
+Define a type:
+
+```JavaScript
+  schema.type('ResourceDemand',{	//now, we defined a type ResourceDemand
+    resourceTypeId: Number,
+    year: Number,
+    month: Number,
+    quantity: Number
   });
 ```
 
-Then, we can use it at anywhere like this:
+Re-use type.
 
 ```JavaScript
-  function foo(config, in) {
-    duck(config, in).are(duck.Config, duck.InputStream);   // put this always first line after function declaration.
-    ...
+	schema.assert(x).is(schema.ResourceDemand);
+```
+
+#### Example 6
+
+We can define some basic type, even like java.lang.Integer
+
+```JavaScript
+	schema.type('Integer',function(value){
+		return schema.assert(value).is(Number) && value % 1 === 0 && value >= -2147483648 && value <= 2147483647;
+	});
+```
+
+Here, by define the validate function we can decided what is 'Integer' in our program.
+
+#### Example 7
+
+Defined new type by leverage existing type, I mean:
+
+```JavaScript
+  schema.type('Proposal',{
+    id: schema.Integer
+    title: String,
+    description: String,
+    resourceDemands: [schema.ResourceDemand]
+});	
+```
+
+### Other interesting features:
+
+#### Example 8
+
+##### Generate data. 
+
+'Generate' is another interesting feature provided by duck-type.
+
+```JavaScript
+  schema.generate(schema.Proposal);  //it will return an object, which must compatible with type Proposal.
+```
+
+I mean, 
+
+```javascript	
+  {
+    id: 112,
+    title: 'sdfasf adsf',
+    description: 'sdfsdf sdf 234s sd',
+    resourceDemands: [{
+      resourceTypeId: 123,
+      year: 2343,
+      month: 234,
+      quantity: 444
+    }]
   }
 ```
 
-Now, whenever we open the code, we can know what is exactly the parameter "Config" and "In". And the special Error will be thrown if illegal arguments was passed in. 
+The object like above might be return, of cause, most of value will be changed **randomly**.
 
-There are some questions about this library often be asked:
+#### Example 9
 
-* **Why don't write validation code at begin of the code?**
+##### Optional property
 
-    Yes, 'duck-type' can do part of work of validation. But there are two reasons to use duck-type rather than just to write validation code:
+The type can define optional property for an object by using function schema.optional.
 
-    * Type define can be more semantic, and the way is more simple and more unified.
+```JavaScript
+  schema.type('Profile', {
+    name: String,
+    skill: schema.optional(String)
+  });
+```
 
-    * Type define can be reuse, even when define new type.
+Here, skill' is a **optional property**, it can be undefined, BUT, if it has value, the value must be a String.
 
-* **Could "duck-type" avoid all of "Type Error", just like language Java/C/C++ ?**
+#### Example 10
 
-    No, it couldn't do that without compiler :) 
+##### Operator: And, Or
 
-    It only can throw Error at run-time. And even so, it is still better than nothing to do. At least, it can quick failure when the input parameter or result of some function call is not match what you predict, rather than transmit the error continue. Thinking about this, how many times, we found the root cause was hide in deep stack, just because the property of "xxx" was undefined, Or String "123" was passed when we expected a Number 123.
+Dynamic data type of arguments is common in JavaScript. which means we need operator 'Or',
 
-* **Do we need define everything before used ? Just like what we have done in the Java?**
+```JavaScript
+  schema.assert(x).is(schema.or(String, Number));
+```
 
-    No, absolutely not. It will be boring and tedious if you do this. 
+Here, the value of parameter 'x' can be a String, or can be a Number.
 
-    Just use it at coarse-grained interface. For example: Facade Interface, published API. Published Type as part of your API was make your program more readable. 
+#### Example 11
 
-    Or used it somewhere you have teamwork with others. Defensive programming is necessary at this time, 
+##### Implement Interfaces
 
-Fine. that is all. Please see ["Getting Started"](https://github.com/js-fullstack/duck-type/wiki/Getting-Started) if you still have interesting of the library: duck-type.
+In Java world, we often need make sure a Object must implement Interface A, Interface B... Similarly, operator 'And' can used for this purpose in JavaScript.
+
+```JavaScript
+  schema.type('Config',{ //here is definition of type 'Config'
+    orderBy:String
+    layout: String
+  });
+
+ schema.type('Query',{ //here is definition of type 'Query'
+    table: String,
+    id: Number
+  });
+
+ schema.assert(x).is(schema.and(schema.Config, schema.Query)); 
+```
+
+Here, we want to make sure the value of 'x' must implement type 'Config', and type 'Query' at same time.
+
+###End
+
+The library duck-type is still developing continually, more interesting feature will be bring to you. We also except any of your comments. 
+
+----------------
+More information can be get by accessing [Wiki page](https://github.com/js-fullstack/duck-type/wiki)
+
+Thanks :) 
